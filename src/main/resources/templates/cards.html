@@ -4,17 +4,29 @@
         xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>카드 딜러</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-<h3>카드</h3>
-<div style="display: flex;">
-    <div th:each="card : ${cards}">
-        <img
-                th:src="@{/images/{imageName}(imageName=${card})}"
-                alt="카드 이미지"
-                width="200px">
+<body class="min-h-screen text-white bg-[radial-gradient(ellipse_at_center,#1f6b4a_0%,#0f3d2b_60%,#07241a_100%)]">
+<div class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <h3 class="text-lg sm:text-xl lg:text-2xl font-semibold tracking-wide mb-4 sm:mb-6 text-emerald-50/90">카드</h3>
+
+    <div class="grid gap-4"
+         style="grid-template-columns: repeat(auto-fill, minmax(max(140px, calc((100% - 4rem) / 5)), 1fr));">
+        <div th:each="card : ${cards}">
+            <img
+                    th:src="@{/images/{imageName}(imageName=${card.imageName()})}"
+                    alt="카드 이미지"
+                    class="w-full rounded-md shadow-lg shadow-black/40">
+        </div>
     </div>
+
+    <a href="/cards/random"
+       class="inline-block mt-6 sm:mt-8 px-5 py-2 rounded-full border border-emerald-200/40
+              text-emerald-50 text-sm hover:bg-emerald-200/10 transition">
+        다시 뽑기
+    </a>
 </div>
 </body>
 </html>
