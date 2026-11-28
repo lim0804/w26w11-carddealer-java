@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: w26w11-carddealer-java
+server:
+  port: 9090
